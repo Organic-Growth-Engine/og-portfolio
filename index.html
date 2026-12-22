@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -54,73 +54,49 @@
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-circle" id="cursor-circle" aria-hidden="true"></div>
 
-    <!-- Fullscreen Landing Page (Drops.jpg Background, 100% Top to Bottom & Left to Right) -->
+    <!-- Fullscreen hero: looping film-set video -->
     <main class="studio-landing" id="studio-landing">
-      <!-- Studio Background Image with Ambient Glow & Edge Transition -->
       <div class="studio-bg-wrapper" aria-hidden="true">
-        <!-- Cinematic Ambient Blue Glow Between Image & Background -->
-        <div class="studio-ambient-glow"></div>
-
-        <!-- Image Frame & Seamless Edge Blend -->
-        <div class="studio-image-frame">
-          <img
-            src="assets/optimized/drops.webp"
-            alt=""
-            class="studio-bg-img"
-            id="studio-bg-img"
-            width="1470"
-            height="980"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <div class="studio-edge-blend"></div>
-        </div>
+        <video
+          class="hero-video"
+          id="hero-video"
+          src="assets/optimized/hero-film-set.mp4"
+          poster="assets/optimized/hero-film-set-poster.webp"
+          width="1280"
+          height="720"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          tabindex="-1"
+        ></video>
+        <div class="hero-shade"></div>
       </div>
 
-      <!-- Top Navigation Header -->
       <header class="top-nav-bar">
-        <div class="nav-left">
-          <a href="#" class="brand-logo" id="brand-logo" aria-label="OG Engine">
-            <img
-              src="assets/og engine 3 (1) (1).svg"
-              alt="OG Engine"
-              class="brand-logo-img"
-            />
-          </a>
-        </div>
+        <a href="#" class="brand-logo" id="brand-logo" aria-label="OG Media home">
+          <img src="assets/og-engine-logo.svg" alt="" class="brand-logo-img" />
+        </a>
 
         <nav class="nav-menu" aria-label="Main Navigation">
-          <a
-            href="#contact"
-            class="nav-link contact-link"
-          >
-            Contact
-          </a>
+          <a href="#work" class="nav-link glass">Work</a>
+          <a href="#work" class="nav-link glass">Services</a>
+          <a href="https://ogengine.co/#about" class="nav-link glass">About</a>
         </nav>
+
+        <a href="#contact" class="hero-contact glass">Get in Touch</a>
       </header>
 
-      <!-- Bottom Content Area -->
-      <footer class="bottom-content-bar">
-        <div class="manifesto-col">
-          <h1 class="manifesto-statement">
-            We partner with startups and<br />
-            visionaries to craft brand identities,<br />
-            digital experiences, and narratives<br />
-            that resonate.
-          </h1>
-        </div>
-
-        <div class="scroll-col">
-          <a
-            href="#scroll"
-            class="scroll-link"
-            id="scroll-link"
-            aria-label="Scroll"
-          >
-            <span class="scroll-text">(Scroll)</span>
-          </a>
-        </div>
-      </footer>
+      <div class="hero-main">
+        <h1 class="manifesto-statement">
+          We partner with startups and <br />visionaries to craft brand identities,
+          <br />digital experiences, and <br />narratives that resonate.
+        </h1>
+        <a href="#work" class="hero-cta glass">
+          Explore Our Work
+        </a>
+      </div>
     </main>
 
     <!-- Scroll-built OG interlude -->
@@ -138,7 +114,7 @@
       </div>
     </section>
 
-    <div class="sections-stack">
+    <div class="sections-stack" id="work">
       <div class="sections-pinned">
         <div class="sections-track">
           <!-- Brand Identity Section -->

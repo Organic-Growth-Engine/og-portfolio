@@ -6,6 +6,7 @@ import { animate, scroll } from "motion";
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  initHeroVideo();
   initCustomCursor();
   initLiveClock();
   initOgInterlude();
@@ -13,6 +14,34 @@ document.addEventListener("DOMContentLoaded", () => {
   initSectionLinks();
   initSignupForm();
 });
+
+/* --- Hero Video: plays only on screen, still image for reduced motion --- */
+function initHeroVideo() {
+  const video = document.getElementById("hero-video");
+  if (!video) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = true;
+
+  function update() {
+    if (reducedMotion.matches) {
+      video.autoplay = false;
+      video.pause();
+      video.load(); // back to the poster image
+    } else if (visible) {
+      video.play().catch(() => {}); // blocked autoplay leaves the poster showing
+    } else {
+      video.pause();
+    }
+  }
+
+  reducedMotion.addEventListener("change", update);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!reducedMotion.matches) update();
+  }).observe(video);
+  update();
+}
 
 /* --- Scroll-Built OG Interlude --- */
 function initOgInterlude() {
