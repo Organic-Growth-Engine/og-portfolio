@@ -37,19 +37,20 @@
       content="https://ogengine.co/portfolio/og-portfolio.jpg"
     />
 
-    <!-- Modern Typography (Plus Jakarta Sans) -->
+    <!-- Brand typeface: Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0a0807" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
   </head>
 
-  <body>
+  <body class="home">
     <!-- Custom Magnetic Cursor -->
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-circle" id="cursor-circle" aria-hidden="true"></div>
@@ -85,7 +86,7 @@
           <a href="https://ogengine.co/#about" class="nav-link glass">About</a>
         </nav>
 
-        <a href="#contact" class="hero-contact glass">Get in Touch</a>
+        <a href="#contact" class="hero-contact glass">Get in touch</a>
       </header>
 
       <div class="hero-main">
@@ -94,143 +95,146 @@
           <br />digital experiences, and <br />narratives that resonate.
         </h1>
         <a href="#work" class="hero-cta glass">
-          Explore Our Work
+          Explore our work
         </a>
       </div>
     </main>
 
-    <!-- Scroll-built OG interlude -->
-    <section
-      class="og-interlude"
-      id="og-interlude"
-      aria-label="OGMedia introduction"
-    >
-      <div class="og-interlude-pinned">
-        <div class="og-interlude-grid" aria-hidden="true"></div>
-        <div class="og-interlude-content">
-          <h2 class="og-interlude-kicker">Hold Tight</h2>
-          <p class="og-interlude-title">This might<br />amaze you.</p>
-        </div>
-      </div>
+    <!-- Services -->
+    <section class="services" id="work" aria-labelledby="services-title">
+      <header class="services-header">
+        <p class="services-pill">Services</p>
+        <h2 class="services-title" id="services-title">What we do</h2>
+      </header>
+      <ul class="services-list" id="services-list">
+        <li class="service is-active">
+          <a class="service-link" href="/portfolio/media.html">
+            <span class="service-name">
+              <span class="service-index" aria-hidden="true">/ 001</span>
+              Media
+            </span>
+            <span class="service-media" aria-hidden="true">
+              <video
+                src="assets/optimized/service-media.mp4"
+                poster="assets/optimized/service-media-poster.webp"
+                width="960"
+                height="540"
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
+              <span class="service-cta glass">Check it out</span>
+            </span>
+          </a>
+        </li>
+        <li class="service">
+          <a class="service-link" href="/portfolio/editing.html">
+            <span class="service-name">
+              <span class="service-index" aria-hidden="true">/ 002</span>
+              Editing
+            </span>
+            <span class="service-media" aria-hidden="true">
+              <video
+                src="assets/optimized/service-editing.mp4"
+                poster="assets/optimized/service-editing-poster.webp"
+                width="960"
+                height="540"
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
+              <span class="service-cta glass">Check it out</span>
+            </span>
+          </a>
+        </li>
+        <li class="service">
+          <a class="service-link" href="/portfolio/smm.html">
+            <span class="service-name">
+              <span class="service-index" aria-hidden="true">/ 003</span>
+              SMM
+            </span>
+            <span class="service-media" aria-hidden="true">
+              <video
+                src="assets/optimized/service-smm.mp4"
+                poster="assets/optimized/service-smm-poster.webp"
+                width="960"
+                height="540"
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
+              <span class="service-cta glass">Check it out</span>
+            </span>
+          </a>
+        </li>
+        <li class="service">
+          <a class="service-link" href="/portfolio/performance-marketing.html">
+            <span class="service-name">
+              <span class="service-index" aria-hidden="true">/ 004</span>
+              Performance marketing
+            </span>
+            <span class="service-media" aria-hidden="true">
+              <video
+                src="assets/optimized/service-performance-marketing.mp4"
+                poster="assets/optimized/service-performance-marketing-poster.webp"
+                width="960"
+                height="540"
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
+              <span class="service-cta glass">Check it out</span>
+            </span>
+          </a>
+        </li>
+        <li class="service">
+          <a class="service-link" href="/portfolio/influencer-marketing.html">
+            <span class="service-name">
+              <span class="service-index" aria-hidden="true">/ 005</span>
+              Influencer marketing
+            </span>
+            <span class="service-media" aria-hidden="true">
+              <video
+                src="assets/optimized/service-influencer-marketing.mp4"
+                poster="assets/optimized/service-influencer-marketing-poster.webp"
+                width="960"
+                height="540"
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
+              <span class="service-cta glass">Check it out</span>
+            </span>
+          </a>
+        </li>
+        <li class="service">
+          <a class="service-link" href="/portfolio/web-experiences.html">
+            <span class="service-name">
+              <span class="service-index" aria-hidden="true">/ 006</span>
+              Web experiences
+            </span>
+            <span class="service-media" aria-hidden="true">
+              <video
+                src="assets/optimized/service-web-experiences.mp4"
+                poster="assets/optimized/service-web-experiences-poster.webp"
+                width="960"
+                height="540"
+                muted
+                playsinline
+                preload="none"
+                tabindex="-1"
+              ></video>
+              <span class="service-cta glass">Check it out</span>
+            </span>
+          </a>
+        </li>
+      </ul>
     </section>
-
-    <div class="sections-stack" id="work">
-      <div class="sections-pinned">
-        <div class="sections-track">
-          <!-- Brand Identity Section -->
-          <section
-            class="brand-section"
-            id="brand-section"
-            data-section-page="/portfolio/media.html"
-            role="link"
-            tabindex="0"
-            aria-label="Open Media page"
-          >
-            <!-- Background: pure black for now — drop your image here later -->
-            <div class="brand-bg" aria-hidden="true">
-              <div class="brand-overlay"></div>
-            </div>
-
-            <!-- Centered Massive Title -->
-            <div class="brand-center">
-              <a class="section-cta" href="/portfolio/media.html">Check it out</a>
-              <p class="brand-title">MEDIA</p>
-            </div>
-          </section>
-
-          <!-- Editing Section -->
-          <section
-            class="brand-section"
-            id="editing-section"
-            data-section-page="/portfolio/editing.html"
-            role="link"
-            tabindex="0"
-            aria-label="Open Editing page"
-          >
-            <div class="brand-bg" aria-hidden="true">
-              <div class="brand-overlay"></div>
-            </div>
-
-            <div class="brand-center">
-              <a class="section-cta" href="/portfolio/editing.html">Check it out</a>
-              <p class="brand-title">Editing</p>
-            </div>
-          </section>
-
-          <section
-            class="brand-section"
-            id="smm-section"
-            data-section-page="/portfolio/smm.html"
-            role="link"
-            tabindex="0"
-            aria-label="Open SMM page"
-          >
-            <div class="brand-bg" aria-hidden="true">
-              <div class="brand-overlay"></div>
-            </div>
-            <div class="brand-center">
-              <a class="section-cta" href="/portfolio/smm.html">Check it out</a>
-              <p class="brand-title">SMM</p>
-            </div>
-          </section>
-
-          <section
-            class="brand-section"
-            id="performance-marketing-section"
-            data-section-page="/portfolio/performance-marketing.html"
-            role="link"
-            tabindex="0"
-            aria-label="Open Performance Marketing page"
-          >
-            <div class="brand-bg" aria-hidden="true">
-              <div class="brand-overlay"></div>
-            </div>
-            <div class="brand-center">
-              <a class="section-cta" href="/portfolio/performance-marketing.html"
-                >Check it out</a
-              >
-              <p class="brand-title">Performance<br />Marketing</p>
-            </div>
-          </section>
-
-          <section
-            class="brand-section"
-            id="influencer-marketing-section"
-            data-section-page="/portfolio/influencer-marketing.html"
-            role="link"
-            tabindex="0"
-            aria-label="Open Influencer Marketing page"
-          >
-            <div class="brand-bg" aria-hidden="true">
-              <div class="brand-overlay"></div>
-            </div>
-            <div class="brand-center">
-              <a class="section-cta" href="/portfolio/influencer-marketing.html"
-                >Check it out</a
-              >
-              <p class="brand-title">Influencer<br />Marketing</p>
-            </div>
-          </section>
-
-          <section
-            class="brand-section"
-            id="web-experiences-section"
-            data-section-page="/portfolio/web-experiences.html"
-            role="link"
-            tabindex="0"
-            aria-label="Open Web Experiences page"
-          >
-            <div class="brand-bg" aria-hidden="true">
-              <div class="brand-overlay"></div>
-            </div>
-            <div class="brand-center">
-              <a class="section-cta" href="/portfolio/web-experiences.html">Check it out</a>
-              <p class="brand-title">Web Experiences</p>
-            </div>
-          </section>
-        </div>
-      </div>
-    </div>
 
     <!-- Footer -->
     <footer class="og-footer" id="og-footer">
@@ -242,7 +246,7 @@
       <!-- Contact & sign-up -->
       <section class="og-contact" id="contact" aria-labelledby="og-contact-title">
         <div class="og-contact-intro">
-          <p class="og-contact-kicker">(Contact)</p>
+          <p class="og-contact-kicker">Contact</p>
           <h2 class="og-contact-title" id="og-contact-title">
             Let's make something<br />people remember.
           </h2>
@@ -297,7 +301,7 @@
 
       <!-- Footer date -->
       <div class="og-footer-bottom">
-        <span class="og-footer-since">SINCE 2026</span>
+        <span class="og-footer-since">Since 2026</span>
       </div>
     </footer>
 

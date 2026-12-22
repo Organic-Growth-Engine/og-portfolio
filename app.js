@@ -1,5 +1,4 @@
 import { initSignupForm } from "./media-leads.js";
-import { animate, scroll } from "motion";
 
 /**
  * STUDIOFORM® — Landing Page Scripts
@@ -7,11 +6,9 @@ import { animate, scroll } from "motion";
 
 document.addEventListener("DOMContentLoaded", () => {
   initHeroVideo();
+  initServicePreviews();
   initCustomCursor();
   initLiveClock();
-  initOgInterlude();
-  initPinnedSections();
-  initSectionLinks();
   initSignupForm();
 });
 
@@ -43,74 +40,83 @@ function initHeroVideo() {
   update();
 }
 
-/* --- Scroll-Built OG Interlude --- */
-function initOgInterlude() {
-  const interlude = document.getElementById("og-interlude");
-  const content = interlude?.querySelector(".og-interlude-content");
+/* --- Services: live preview list ---
+   Wide screens: one shared frame shows the active service. It moves on by
+   itself until the visitor hovers or tabs to a service, then loops that one.
+   Small screens: every service has its own clip, which plays while in view. */
+function initServicePreviews() {
+  const list = document.getElementById("services-list");
+  if (!list) return;
 
-  if (!interlude || !content) return;
+  const items = [...list.querySelectorAll(".service")];
+  const videos = items.map((item) => item.querySelector("video"));
+  const wide = window.matchMedia("(min-width: 901px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const inView = new Set();
+  let active = 0;
+  let engaged = false;
 
-  scroll(
-    (progress) => {
-      const eased = progress * progress * (3 - 2 * progress);
-      content.style.opacity = Math.max(
-        0,
-        1 - Math.abs(progress - 0.5) * 2,
-      ).toFixed(3);
-      content.style.transform = `translateY(${(0.5 - eased) * 12}vh) scale(${0.9 + eased * 0.1})`;
-    },
-    { target: interlude },
-  );
-}
-
-/* --- Full-Panel Section Links --- */
-function initSectionLinks() {
-  document.querySelectorAll("[data-section-page]").forEach((panel) => {
-    const openPage = () => {
-      window.location.href = panel.dataset.sectionPage;
-    };
-
-    panel.addEventListener("click", (event) => {
-      if (!event.target.closest("a")) openPage();
+  function update() {
+    videos.forEach((video, index) => {
+      const show = wide.matches ? index === active && inView.size > 0 : inView.has(index);
+      if (show && !reducedMotion.matches) {
+        video.play().catch(() => {}); // blocked autoplay leaves the poster showing
+      } else {
+        video.pause();
+      }
     });
-    panel.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openPage();
+  }
+
+  function activate(index) {
+    if (index === active) return;
+    items[active].classList.remove("is-active");
+    active = index;
+    items[active].classList.add("is-active");
+    videos[active].currentTime = 0;
+    update();
+  }
+
+  items.forEach((item, index) => {
+    const engage = () => {
+      engaged = true;
+      activate(index);
+    };
+    item.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") engage();
+    });
+    item.addEventListener("focusin", engage);
+
+    videos[index].addEventListener("ended", () => {
+      if (wide.matches && !engaged) {
+        activate((index + 1) % items.length);
+      } else {
+        videos[index].currentTime = 0;
+        update();
       }
     });
   });
-}
 
-/* --- Pinned Section Gallery (desktop only; mobile scrolls vertically) --- */
-function initPinnedSections() {
-  const stack = document.querySelector(".sections-stack");
-  const track = document.querySelector(".sections-track");
-  const panels = [...document.querySelectorAll(".brand-section")];
+  const release = () => {
+    engaged = list.matches(":hover") || list.contains(document.activeElement);
+  };
+  list.addEventListener("pointerleave", release);
+  list.addEventListener("focusout", () => requestAnimationFrame(release));
 
-  if (!stack || !track || !panels.length) return;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const index = videos.indexOf(entry.target);
+        if (entry.isIntersecting) inView.add(index);
+        else inView.delete(index);
+      });
+      update();
+    },
+    { threshold: 0.35 },
+  );
+  videos.forEach((video) => observer.observe(video));
 
-  const mobile = window.matchMedia("(max-width: 768px)");
-  let animation = null;
-  let stop = null;
-
-  function setup() {
-    if (stop) stop();
-    if (animation) animation.cancel();
-    stop = null;
-    animation = null;
-    track.style.transform = "";
-
-    if (mobile.matches) return;
-
-    animation = animate(track, {
-      transform: ["none", `translateX(-${(panels.length - 1) * 100}vw)`],
-    });
-    stop = scroll(animation, { target: stack });
-  }
-
-  setup();
-  mobile.addEventListener("change", setup);
+  wide.addEventListener("change", update);
+  reducedMotion.addEventListener("change", update);
 }
 
 /* --- Custom Magnetic Cursor --- */

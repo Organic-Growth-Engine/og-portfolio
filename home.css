@@ -1,0 +1,341 @@
+/* ==========================================================================
+   Homepage brand theme: OG Engine brand system v2 (November 2026)
+   Loaded after style.css, on index.html only.
+   One family (Montserrat 400/500), sentence case, warm near-black, white
+   sheets, and amber kept to small signals.
+   ========================================================================== */
+:root {
+  --dark: #0a0807;
+  --dark-2: #14100d;
+  --dark-3: #1d1712;
+  --on-dark: #f7f2ec;
+  --on-dark-muted: #a89c90;
+  --sheet: #ffffff;
+  --ink: #0f0b08;
+  --amber: #a8641a;
+  --amber-soft: #e0a558;
+  --amber-ink: #8a5312;
+  --line: rgba(255, 255, 255, 0.12);
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --display: clamp(2rem, 3.6vw, 3.125rem); /* 32-50px */
+}
+
+html,
+.home {
+  background-color: var(--dark);
+}
+
+.home,
+.home .og-contact,
+.home .og-footer-since {
+  font-family: "Montserrat", "Avenir Next", "Century Gothic", sans-serif;
+}
+
+.home {
+  color: var(--on-dark);
+  letter-spacing: -0.012em;
+}
+
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 3px;
+}
+
+/* Shared headline style */
+.home .manifesto-statement,
+.home .services-title,
+.home .og-contact-title {
+  font-size: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-transform: none;
+}
+
+/* Shared pill label */
+.home .services-pill,
+.home .og-contact-kicker {
+  width: fit-content;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(224, 165, 88, 0.35);
+  border-radius: 999px;
+  background: rgba(224, 165, 88, 0.05);
+  color: var(--amber-soft);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* --- Hero --- */
+.home .studio-landing {
+  background-color: var(--dark);
+}
+
+.home .manifesto-statement {
+  font-family: inherit;
+  text-shadow: 0 1px 24px rgba(10, 8, 7, 0.55);
+}
+
+.home .hero-shade {
+  background:
+    linear-gradient(to top, var(--dark) 0%, rgba(10, 8, 7, 0.45) 16%, transparent 36%),
+    linear-gradient(to bottom, rgba(10, 8, 7, 0.6), transparent 20%),
+    linear-gradient(to right, rgba(10, 8, 7, 0.8), rgba(10, 8, 7, 0.52) 42%, transparent 76%);
+}
+
+/* Rounded glass buttons: a deliberate exception to the brand guide.
+   Shape, size and hover come from .glass in style.css. */
+.home .glass {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* --- Services --- */
+.services {
+  max-width: calc(1280px + 2 * clamp(20px, 3.4vw, 48px));
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 120px) clamp(20px, 3.4vw, 48px);
+}
+
+.services-header {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.services-list {
+  position: relative;
+  list-style: none;
+}
+
+.service-link {
+  display: block;
+  color: var(--on-dark);
+  text-decoration: none;
+}
+
+.service-name {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.service-index {
+  flex: 0 0 2.6rem;
+  color: var(--amber-soft);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.service-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--dark-3);
+}
+
+.service-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-cta {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  padding: 0.65rem 1.2rem;
+  background: rgba(10, 8, 7, 0.5); /* stays readable over bright footage */
+  font-size: 0.875rem;
+}
+
+.service-link:hover .service-cta {
+  background: #ffffff;
+  color: var(--ink);
+}
+
+/* Wide screens: names on the left, one shared preview frame on the right. */
+@media (min-width: 901px) {
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(min(100vw - 2 * 3.4vw, 1280px) * 0.58 * 9 / 16);
+  }
+
+  .service {
+    width: 38%;
+  }
+
+  .service-name {
+    padding: clamp(0.8rem, 1.35vw, 1.2rem) 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--on-dark-muted);
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    transition:
+      color 0.28s var(--ease),
+      padding-left 0.28s var(--ease);
+  }
+
+  .service:last-child .service-name {
+    border-bottom: 0;
+  }
+
+  .service.is-active .service-name {
+    padding-left: 0.6rem;
+    color: var(--on-dark);
+  }
+
+  .service-index {
+    opacity: 0.55;
+    transition: opacity 0.28s var(--ease);
+  }
+
+  .service.is-active .service-index {
+    opacity: 1;
+  }
+
+  .service-media {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 58%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.4s var(--ease);
+  }
+
+  .service.is-active .service-media {
+    z-index: 1;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Small screens: each service is a card with its own clip. */
+@media (max-width: 900px) {
+  .services-list {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .service-link {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.9rem;
+  }
+
+  .service-name {
+    gap: 0.6rem;
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .services-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.25rem;
+  }
+
+  .service-name {
+    font-size: 1.25rem;
+  }
+}
+
+/* --- Contact and footer --- */
+.home .og-footer {
+  --footer-accent: var(--on-dark);
+  --footer-accent-glow: transparent;
+  background: var(--dark);
+}
+
+.home .og-footer::before,
+.home .og-footer-glow {
+  display: none;
+}
+
+/* Halftone band: the one place amber is allowed to flood. */
+.home .og-footer-dots-grid {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.45) 1.4px, transparent 1.6px) 0 0 / 8px 8px,
+    linear-gradient(112deg, #0d0906 0%, #8a5416 28%, #0c0805 52%, #b8741f 78%, #0d0906 100%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.75) 22%, transparent 52%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.75) 22%, transparent 52%);
+}
+
+.home .og-contact {
+  border-bottom-color: var(--line);
+}
+
+.home .og-contact-title {
+  color: var(--on-dark);
+}
+
+.home .og-contact-text,
+.home .og-contact-status:not(.is-error) {
+  color: var(--on-dark-muted);
+}
+
+.home .og-contact-col-title {
+  color: var(--on-dark-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.home .og-contact-col a {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-transform: none;
+}
+
+.home .og-contact-input {
+  min-height: 46px;
+  border-color: rgba(255, 255, 255, 0.22);
+  border-radius: 8px;
+  background: var(--dark-2);
+}
+
+.home .og-contact-input:focus-visible {
+  outline: 2px solid var(--amber-soft);
+  outline-offset: 3px;
+}
+
+.home .og-contact-button {
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.home .og-contact-button:hover {
+  background: var(--amber);
+  color: #ffffff;
+  transform: none;
+}
+
+/* Flat white mark: the guide rules out chrome and glow. */
+.home .og-footer-mark {
+  width: clamp(9rem, 15vw, 14rem);
+  background: #ffffff;
+  filter: none;
+}
+
+.home .og-footer-since {
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
