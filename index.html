@@ -48,6 +48,7 @@
     <meta name="theme-color" content="#0a0807" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="contact.css" />
   </head>
 
   <body class="home">
@@ -55,23 +56,15 @@
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-circle" id="cursor-circle" aria-hidden="true"></div>
 
-    <!-- Fullscreen hero: looping film-set video -->
+    <!-- Fullscreen hero: wall of our own videos -->
     <main class="studio-landing" id="studio-landing">
       <div class="studio-bg-wrapper" aria-hidden="true">
-        <video
-          class="hero-video"
-          id="hero-video"
-          src="assets/optimized/hero-film-set.mp4"
-          poster="assets/optimized/hero-film-set-poster.webp"
-          width="1280"
-          height="720"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          tabindex="-1"
-        ></video>
+        <div class="hero-wall" id="hero-wall">
+          <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" tabindex="-1">
+            <source src="assets/optimized/hero-wall-phone.mp4" type="video/mp4" media="(max-width: 768px)" />
+            <source src="assets/optimized/hero-wall.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div class="hero-shade"></div>
       </div>
 
@@ -90,15 +83,21 @@
       </header>
 
       <div class="hero-main">
-        <h1 class="manifesto-statement">
-          We partner with startups and <br />visionaries to craft brand identities,
-          <br />digital experiences, and <br />narratives that resonate.
+        <h1 class="hero-name">
+          <img class="hero-mark" src="assets/og-engine-logo.svg" alt="OG" width="775" height="270" />
+          Media
         </h1>
-        <a href="#work" class="hero-cta glass">
-          Explore our work
-        </a>
+        <p class="hero-line">Films, events and content for brands.</p>
+        <a href="#work" class="hero-cta glass">Explore our work</a>
       </div>
     </main>
+
+    <section class="intro" aria-label="About OG Media">
+      <p class="manifesto-statement">
+        We partner with startups and visionaries to craft brand identities, digital experiences, and
+        narratives that resonate.
+      </p>
+    </section>
 
     <!-- Services -->
     <section class="services" id="work" aria-labelledby="services-title">
@@ -236,63 +235,141 @@
       </ul>
     </section>
 
+    <!-- Why choose us -->
+    <section class="reasons" id="why-us" aria-labelledby="reasons-title">
+      <header class="services-header">
+        <p class="services-pill">Why OG Media</p>
+        <h2 class="services-title reasons-title" id="reasons-title">
+          We combine <em>craft</em>, <em>clear planning</em> and <em>one connected team</em> to help
+          your brand grow.
+        </h2>
+      </header>
+      <ul class="reasons-list" id="reasons-list">
+        <li class="reason is-active">
+          <button class="reason-row" type="button" aria-expanded="true">
+            <span class="reason-image">
+              <img src="assets/optimized/why-team.webp" alt="" width="960" height="600" loading="lazy" decoding="async" />
+            </span>
+            <span class="reason-number" aria-hidden="true">/ 001</span>
+            <span class="reason-copy">
+              <span class="reason-title">One team, start to finish</span>
+              <span class="reason-text"><span>Shoot, edit, social, ads and web under one roof.</span></span>
+            </span>
+            <svg class="reason-arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </li>
+        <li class="reason">
+          <button class="reason-row" type="button" aria-expanded="false">
+            <span class="reason-image">
+              <img src="assets/optimized/why-budget.webp" alt="" width="960" height="600" loading="lazy" decoding="async" />
+            </span>
+            <span class="reason-number" aria-hidden="true">/ 002</span>
+            <span class="reason-copy">
+              <span class="reason-title">Plans that fit your budget</span>
+              <span class="reason-text"><span>We agree the scope and cost before we start.</span></span>
+            </span>
+            <svg class="reason-arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </li>
+        <li class="reason">
+          <button class="reason-row" type="button" aria-expanded="false">
+            <span class="reason-image">
+              <img src="assets/optimized/why-timeline.webp" alt="" width="960" height="600" loading="lazy" decoding="async" />
+            </span>
+            <span class="reason-number" aria-hidden="true">/ 003</span>
+            <span class="reason-copy">
+              <span class="reason-title">Clear timelines</span>
+              <span class="reason-text"><span>You always know what's coming and when.</span></span>
+            </span>
+            <svg class="reason-arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </li>
+        <li class="reason">
+          <button class="reason-row" type="button" aria-expanded="false">
+            <span class="reason-image">
+              <img src="assets/optimized/why-perform.webp" alt="" width="960" height="600" loading="lazy" decoding="async" />
+            </span>
+            <span class="reason-number" aria-hidden="true">/ 004</span>
+            <span class="reason-copy">
+              <span class="reason-title">Made to perform</span>
+              <span class="reason-text"><span>Work that looks good and does its job.</span></span>
+            </span>
+            <svg class="reason-arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Contact: the light comes on over the empty chair -->
+    <section class="seat" id="contact" aria-labelledby="seat-title">
+      <div class="seat-photo" aria-hidden="true">
+        <img src="assets/drops.jpg" alt="" width="1470" height="980" />
+        <div class="seat-dark"></div>
+      </div>
+
+      <div class="seat-content">
+        <h2 class="seat-title" id="seat-title" tabindex="-1" data-seat-title>This seat is yours.</h2>
+
+        <form class="seat-form" data-seat-form novalidate>
+          <p class="seat-sentence">
+            Hi, I'm
+            <span class="blank"><input name="name" type="text" aria-label="Your name" placeholder="your name" autocomplete="name" maxlength="60" required /></span>
+            from
+            <span class="blank"><input name="brand" type="text" aria-label="Your brand" placeholder="your brand" autocomplete="organization" maxlength="80" required /></span>.
+            We need
+            <span class="blank blank--select"><select name="service" aria-label="Service you need">
+              <option>video editing</option>
+              <option>media production</option>
+              <option>social media</option>
+              <option>performance marketing</option>
+              <option>influencer marketing</option>
+              <option>a website</option>
+              <option>a bit of everything</option>
+            </select></span>
+            <span class="blank blank--select"><select name="timeline" aria-label="When you need it">
+              <option>this month</option>
+              <option>next month</option>
+              <option>in the next few months</option>
+              <option>as soon as possible</option>
+            </select></span>.
+            Write to me at
+            <span class="blank"><input name="email" type="email" aria-label="Your email address" placeholder="your email" autocomplete="email" inputmode="email" maxlength="254" required /></span>
+          </p>
+
+          <p class="seat-status" data-seat-status role="status" aria-live="polite"></p>
+
+          <!-- Hidden from people; bots that fill it in are ignored -->
+          <input class="visually-hidden" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <div class="seat-actions">
+            <button class="seat-send" type="submit">Send the brief</button>
+            <a class="seat-call" href="https://calendly.com/ogengine-office">or book a call</a>
+          </div>
+        </form>
+      </div>
+
+      <nav class="seat-links" aria-label="Contact links">
+        <a href="mailto:contact@ogengine.com">contact@ogengine.com</a>
+        <a href="tel:+919870562062">+91 98705 62062</a>
+        <a href="tel:+917417475054">+91 74174 75054</a>
+        <a href="https://www.instagram.com/og.mediia">Instagram</a>
+      </nav>
+    </section>
+
     <!-- Footer -->
     <footer class="og-footer" id="og-footer">
       <!-- Chrome/Mercury Dot-Matrix Halftone Effect -->
       <div class="og-footer-dots-grid" aria-hidden="true"></div>
       <!-- Chrome/Mercury Ambient Glow -->
       <div class="og-footer-glow" aria-hidden="true"></div>
-
-      <!-- Contact & sign-up -->
-      <section class="og-contact" id="contact" aria-labelledby="og-contact-title">
-        <div class="og-contact-intro">
-          <p class="og-contact-kicker">Contact</p>
-          <h2 class="og-contact-title" id="og-contact-title">
-            Let's make something<br />people remember.
-          </h2>
-          <p class="og-contact-text">
-            One short email when we drop new work or open new slots.
-          </p>
-
-          <form class="og-contact-form" data-signup-form novalidate>
-            <label class="visually-hidden" for="og-contact-email">Email address</label>
-            <input
-              class="og-contact-input"
-              id="og-contact-email"
-              name="email"
-              type="email"
-              inputmode="email"
-              autocomplete="email"
-              placeholder="your@email.com"
-              required
-            />
-            <button class="og-contact-button" type="submit" aria-label="Send">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path
-                  d="M5 12h14M13 6l6 6-6 6"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </button>
-            <p class="og-contact-status" data-signup-status role="status" aria-live="polite"></p>
-          </form>
-        </div>
-
-        <nav class="og-contact-links" aria-label="Footer">
-          <div class="og-contact-col">
-            <p class="og-contact-col-title">Connect with us</p>
-            <a href="mailto:contact@ogengine.com">contact@ogengine.com</a>
-            <a href="tel:+919870562062">+91 9870562062</a>
-            <a href="tel:+917417475054">+91 7417475054</a>
-            <a href="https://www.instagram.com/og.mediia?vrfl=YXNwZWo4OGp5eGhz">Instagram</a>
-            <a href="https://calendly.com/ogengine-office">Calendly</a>
-          </div>
-        </nav>
-      </section>
 
       <!-- Main hero row -->
       <div class="og-footer-hero">
@@ -306,5 +383,6 @@
     </footer>
 
     <script type="module" src="app.js"></script>
+    <script type="module" src="contact.js"></script>
   </body>
 </html>

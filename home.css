@@ -78,11 +78,162 @@ html,
   text-shadow: 0 1px 24px rgba(10, 8, 7, 0.55);
 }
 
+/* Video wall: a 16:9 (phones 9:16) frame that always covers the hero. The still
+   image sits behind the video until it plays. */
+.hero-wall {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  background: url("assets/optimized/hero-wall-poster.webp") center / 100% 100%;
+  transform: translate(-50%, -50%) scale(1.05);
+  animation:
+    hero-pull 3.4s cubic-bezier(0.3, 0, 0.15, 1) both,
+    hero-drift 26s 3.4s ease-in-out infinite alternate;
+}
+
+.home .hero-video {
+  object-fit: fill;
+}
+
+/* Opening camera move: the whole wall eases back out of the dark. The end
+   matches the start of hero-drift. */
+@keyframes hero-pull {
+  from {
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  to {
+    transform: translate(-51%, -50.6%) scale(1.05);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate(-51%, -50.6%) scale(1.05);
+  }
+  to {
+    transform: translate(-49%, -49.4%) scale(1.05);
+  }
+}
+
+.hero-screen-shade {
+  position: absolute;
+  background: var(--dark);
+  box-shadow: 0 0 0 2px var(--dark); /* covers the screen's soft edge */
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.hero-wall.is-dim .hero-screen-shade {
+  opacity: 0.74;
+}
+
+.hero-wall.is-dim .hero-screen-shade.is-lit {
+  opacity: 0.12;
+}
+
 .home .hero-shade {
   background:
-    linear-gradient(to top, var(--dark) 0%, rgba(10, 8, 7, 0.45) 16%, transparent 36%),
-    linear-gradient(to bottom, rgba(10, 8, 7, 0.6), transparent 20%),
-    linear-gradient(to right, rgba(10, 8, 7, 0.8), rgba(10, 8, 7, 0.52) 42%, transparent 76%);
+    linear-gradient(to top, var(--dark), transparent 22%),
+    linear-gradient(to bottom, rgba(10, 8, 7, 0.72), transparent 20%);
+}
+
+.home .hero-shade::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(ellipse 48% 44% at center, rgba(10, 8, 7, 0.62), transparent);
+  animation: hero-fade 1.4s 3.1s ease both;
+}
+
+.home .hero-main {
+  align-items: center;
+  gap: 0;
+  padding-bottom: calc(var(--hero-nav) + 1rem); /* centres the name in the full screen */
+  text-align: center;
+}
+
+.hero-name {
+  font-size: clamp(3.25rem, 11vw, 10.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  animation: hero-focus 1.6s 3.2s var(--ease) both;
+}
+
+/* The brand mark stands in for "OG", at the height of the capital M. */
+.hero-mark {
+  display: inline-block;
+  width: auto;
+  height: 0.7em;
+  margin-right: 0.04em;
+  vertical-align: baseline;
+}
+
+.hero-line {
+  margin: 1.1rem 0 1.9rem;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  letter-spacing: -0.02em;
+  animation: hero-rise 1.2s 3.8s var(--ease) both;
+}
+
+.home .hero-cta {
+  animation: hero-fade 1s 4.1s ease both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Comes into focus like a lens */
+@keyframes hero-focus {
+  from {
+    opacity: 0;
+    filter: blur(16px);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-wall {
+    width: max(100%, 100vh * 9 / 16);
+    aspect-ratio: 9 / 16;
+    background-image: url("assets/optimized/hero-wall-phone-poster.webp");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-wall,
+  .home .hero-shade::after,
+  .hero-name,
+  .hero-line,
+  .home .hero-cta {
+    animation: none;
+  }
+}
+
+/* --- Intro statement --- */
+.intro {
+  max-width: calc(1280px + 2 * clamp(20px, 3.4vw, 48px));
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 120px) clamp(20px, 3.4vw, 48px) 0;
+}
+
+.home .intro .manifesto-statement {
+  max-width: 24em;
+  text-shadow: none;
+  text-wrap: balance;
 }
 
 /* Rounded glass buttons: a deliberate exception to the brand guide.
@@ -249,6 +400,219 @@ html,
 
   .service-name {
     font-size: 1.25rem;
+  }
+}
+
+/* --- Why choose us --- */
+.reasons {
+  max-width: calc(1280px + 2 * clamp(20px, 3.4vw, 48px));
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.4vw, 48px) clamp(64px, 9vw, 120px);
+}
+
+.reasons-title {
+  max-width: 21em;
+  text-wrap: balance;
+}
+
+.reasons-title em {
+  color: var(--amber-soft);
+  font-style: normal;
+}
+
+.reasons-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.reason-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(224, 165, 88, 0.35);
+  border-radius: 12px;
+  background: var(--dark-2);
+  color: var(--on-dark);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: inherit;
+  isolation: isolate;
+  transition: border-color 0.4s var(--ease);
+}
+
+/* Amber fill with the brand's 8px halftone screen */
+.reason-row::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.2) 1.2px, transparent 1.5px) 0 0 / 8px 8px,
+    linear-gradient(112deg, #8a5312, #a8641a 55%, #8a5312);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+
+.reason.is-active .reason-row {
+  border-color: var(--amber);
+}
+
+.reason.is-active .reason-row::before {
+  opacity: 1;
+}
+
+.reason-image {
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.reason-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reason-number {
+  flex: none;
+  color: var(--amber-soft);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  transition: color 0.4s var(--ease);
+}
+
+.reason.is-active .reason-number {
+  color: #ffffff;
+}
+
+.reason-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.reason-title {
+  display: block;
+  font-size: clamp(1.25rem, 2.4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+/* Opens to its natural height */
+.reason-text {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease),
+    opacity 0.3s var(--ease),
+    visibility 0.45s;
+}
+
+.reason-text > span {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.reason.is-active .reason-text {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.reason-text > span::before {
+  display: block;
+  height: 0.55rem;
+  content: "";
+}
+
+.reason-arrow {
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+
+@media (min-width: 769px) {
+  .reason-row {
+    height: clamp(150px, 13vw, 190px);
+    padding: 0 36px 0 40px;
+  }
+
+  /* The image slides in and pushes the text to the right. */
+  .reason-image {
+    width: 0;
+    height: calc(100% - 28px);
+    margin-right: 26px;
+    margin-left: -26px;
+    opacity: 0;
+    transition:
+      width 0.5s var(--ease),
+      margin 0.5s var(--ease),
+      opacity 0.35s var(--ease);
+  }
+
+  .reason-image img {
+    width: clamp(196px, 17.6vw, 260px);
+  }
+
+  .reason.is-active .reason-image {
+    width: clamp(196px, 17.6vw, 260px);
+    margin-right: 28px;
+    opacity: 1;
+  }
+
+  .reason-number {
+    width: 4.5rem;
+  }
+
+  .reason.is-active .reason-arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* Phones: the image opens below the text on tap. */
+@media (max-width: 768px) {
+  .reason-row {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.8rem;
+    padding: 22px 18px;
+  }
+
+  .reason-image {
+    order: 1;
+    width: 100%;
+    height: 0;
+    opacity: 0;
+    transition:
+      height 0.45s var(--ease),
+      margin 0.45s var(--ease),
+      opacity 0.3s var(--ease);
+  }
+
+  .reason.is-active .reason-image {
+    height: 52vw;
+    margin-top: 1.1rem;
+    opacity: 1;
+  }
+
+  .reason-arrow {
+    align-self: flex-start;
+    width: 20px;
+    transform: rotate(90deg);
+  }
+
+  .reason.is-active .reason-arrow {
+    transform: rotate(-90deg);
   }
 }
 

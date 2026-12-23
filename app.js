@@ -6,7 +6,9 @@ import { initSignupForm } from "./media-leads.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initHeroVideo();
+  initHeroWall();
   initServicePreviews();
+  initReasons();
   initCustomCursor();
   initLiveClock();
   initSignupForm();
@@ -24,9 +26,9 @@ function initHeroVideo() {
     if (reducedMotion.matches) {
       video.autoplay = false;
       video.pause();
-      video.load(); // back to the poster image
+      video.load(); // back to the still image
     } else if (visible) {
-      video.play().catch(() => {}); // blocked autoplay leaves the poster showing
+      video.play().catch(() => {}); // blocked autoplay leaves the still image showing
     } else {
       video.pause();
     }
@@ -38,6 +40,99 @@ function initHeroVideo() {
     if (!reducedMotion.matches) update();
   }).observe(video);
   update();
+}
+
+/* --- Hero wall ---
+   Opening: the screens switch on one by one while the camera (CSS hero-pull)
+   eases back. The wall then dims, one screen at a time lights
+   up, and now and then a wave of light crosses it.
+   Each screen is [left, top, width, height] in % of the video frame. These
+   match the layout baked into hero-wall.mp4 and hero-wall-phone.mp4. */
+const HERO_SCREENS = {
+  wide: [
+    [0, 0, 28.542, 32.778], [28.958, 0, 13.125, 32.778], [42.5, 0, 28.542, 32.778], [71.458, 0, 28.542, 32.778],
+    [0, 33.519, 13.438, 32.963], [13.854, 33.519, 29.063, 32.963], [43.333, 33.519, 13.333, 32.963],
+    [57.083, 33.519, 29.063, 32.963], [86.562, 33.519, 13.438, 32.963],
+    [0, 67.222, 28.542, 32.778], [28.958, 67.222, 28.542, 32.778], [57.917, 67.222, 13.125, 32.778],
+    [71.458, 67.222, 28.542, 32.778],
+  ],
+  phone: [
+    [0, 0, 100, 24.688], [0, 25.156, 49.444, 24.531], [50.556, 25.156, 49.444, 24.531],
+    [0, 50.313, 100, 24.531], [0, 75.312, 49.444, 24.688], [50.556, 75.312, 49.444, 24.688],
+  ],
+};
+// Only screens away from the name light up, so the text stays readable.
+const HERO_LIT_ORDER = { wide: [3, 9, 1, 12, 4, 2, 11, 0, 8], phone: [0, 5, 4] };
+
+function initHeroWall() {
+  const wall = document.getElementById("hero-wall");
+  if (!wall) return;
+
+  const phone = window.matchMedia("(max-width: 768px)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let shades = [];
+  let order = [];
+  let step = 0;
+
+  // Every screen starts dark and comes on in a scattered order.
+  function switchOn() {
+    const count = shades.length;
+    shades.forEach((shade, index) => {
+      shade.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 800,
+        delay: 150 + (((index * 5) % count) / count) * 1700,
+        easing: "ease-out",
+        fill: "backwards",
+      });
+    });
+  }
+
+  function wave() {
+    shades.forEach((shade) => {
+      const along = (shade.offsetLeft + shade.offsetTop) / (wall.offsetWidth + wall.offsetHeight);
+      shade.animate([{}, { opacity: 0.38 }, {}], {
+        duration: 1700,
+        delay: along * 1500,
+        easing: "ease-in-out",
+      });
+    });
+  }
+
+  function build() {
+    shades.forEach((shade) => shade.remove());
+    const layout = phone.matches ? "phone" : "wide";
+    order = HERO_LIT_ORDER[layout];
+    step = 0;
+    shades = HERO_SCREENS[layout].map(([left, top, width, height]) => {
+      const shade = document.createElement("span");
+      shade.className = "hero-screen-shade";
+      shade.style.cssText = `left:${left}%;top:${top}%;width:${width}%;height:${height}%`;
+      wall.append(shade);
+      return shade;
+    });
+  }
+
+  function lightNext() {
+    if (document.hidden || reducedMotion.matches) return;
+    if (step % 4 === 3) wave();
+    // Narrow windows crop the wall, so skip screens that are mostly out of view.
+    const inView = order.filter((index) => {
+      const { left, right, width } = shades[index].getBoundingClientRect();
+      return Math.min(right, window.innerWidth) - Math.max(left, 0) > width * 0.6;
+    });
+    const lit = inView[step % inView.length];
+    shades.forEach((shade, index) => shade.classList.toggle("is-lit", index === lit));
+    step += 1;
+  }
+
+  build();
+  if (!reducedMotion.matches) switchOn();
+  phone.addEventListener("change", build);
+  setTimeout(() => wall.classList.add("is-dim"), reducedMotion.matches ? 0 : 3300);
+  setTimeout(() => {
+    lightNext();
+    setInterval(lightNext, 4500);
+  }, 5200);
 }
 
 /* --- Services: live preview list ---
@@ -117,6 +212,33 @@ function initServicePreviews() {
 
   wide.addEventListener("change", update);
   reducedMotion.addEventListener("change", update);
+}
+
+/* --- Why choose us: rows open on hover or focus, and on tap for phones --- */
+function initReasons() {
+  const rows = [...document.querySelectorAll("#reasons-list .reason")];
+  const wide = window.matchMedia("(min-width: 769px)");
+
+  function open(target) {
+    rows.forEach((row) => {
+      const active = row === target;
+      row.classList.toggle("is-active", active);
+      row.firstElementChild.setAttribute("aria-expanded", String(active));
+    });
+  }
+
+  rows.forEach((row) => {
+    row.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && wide.matches) open(row);
+    });
+    row.addEventListener("focusin", () => {
+      if (wide.matches) open(row);
+    });
+    row.addEventListener("click", () => {
+      const close = !wide.matches && row.classList.contains("is-active");
+      open(close ? null : row);
+    });
+  });
 }
 
 /* --- Custom Magnetic Cursor --- */
